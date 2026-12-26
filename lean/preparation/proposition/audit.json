@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and one do not qualify, and two is allowed as the smallest prime.",
+      "clause": "prime",
+      "conclusion": "Only prime exponents can satisfy the qualifying predicate, as in the source name.",
+      "definitions": "Nat.Prime is ordinary positive natural primality, which excludes zero and one.",
+      "dependencies": "The target uses the standard natural primality predicate from Mathlib.",
+      "hypotheses": "Primality is conjoined with primitive practicality as a separate requirement.",
+      "nonvacuity": "The exponent two gives two, which is practical and squarefree.",
+      "quantifiers": "The exponent ranges over natural numbers and qualification requires Nat.Prime of that exponent.",
+      "scope_and_credit": "The prime restriction is from Jackson’s A401476 revision ten, line five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three prime exponents give the three values two, six, and thirty.",
+      "clause": "value",
+      "conclusion": "The primality and practical-number conditions attach to the exponent and the corresponding value respectively.",
+      "definitions": "The value is the power of two at that exponent minus the natural number two.",
+      "dependencies": "Standard natural exponentiation and subtraction suffice with the prime lower bound.",
+      "hypotheses": "A prime exponent is at least two, so the natural subtraction is exact.",
+      "nonvacuity": "The exponent five gives thirty, the value in Jackson’s explicit example.",
+      "quantifiers": "Each qualifying prime exponent specifies one natural value with no choices.",
+      "scope_and_credit": "The expression comes from Jackson’s A401476 lines five and ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m equal to two the singleton subsets containing one or two realize the whole required range.",
+      "clause": "practical",
+      "conclusion": "The conclusion for every t is a representation by distinct positive divisors of m.",
+      "definitions": "A finite subset of positive divisors uses each divisor at most once and has sum t.",
+      "dependencies": "Nat.divisors and Finset.sum implement the positive divisor set and its finite subset sums.",
+      "hypotheses": "Positivity of m is required. Zero need not be tested because the empty subset realizes it.",
+      "nonvacuity": "The example at m equal to thirty was checked independently in Lean by enumerating divisor subsets.",
+      "quantifiers": "The condition quantifies over all natural t from one through the positive input m.",
+      "scope_and_credit": "A005153 revision 300 line six and Qwer2077’s pinned Lean definition agree with this condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Squarefree thirty passes vacuously, while practical 126 fails because 126 divided by three gives practical 42.",
+      "clause": "primitive",
+      "conclusion": "The input remains eligible only if none of the tested quotients is practical.",
+      "definitions": "Deleting a copy of q uses exact natural division and the same practical-number predicate.",
+      "dependencies": "The definition depends on the practical predicate, standard primality and natural divisibility.",
+      "hypotheses": "A prime with multiplicity one requires no test. A repeated prime gives a positive quotient.",
+      "nonvacuity": "Thirty is practical and squarefree, so the stronger predicate has independently checked examples.",
+      "quantifiers": "The condition checks every prime q whose square divides the positive practical input.",
+      "scope_and_credit": "A267124 revision 81 line five and Qwer2077’s pinned IsPrimitivePractical definition supply the repeated prime test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last printed exponent is 1697. The 71st prime and program endpoint is only 353.",
+      "clause": "range",
+      "conclusion": "The domain covers all inputs through the printed endpoint, including omitted primes tested by exclusion.",
+      "definitions": "The upper bound is the final element of the strictly increasing table.",
+      "dependencies": "The restriction uses natural order and the literal final entry from the table.",
+      "hypotheses": "The bound restricts both implications and imposes no claim for larger exponents.",
+      "nonvacuity": "This range includes p equal to two, whose value is independently practical and squarefree.",
+      "quantifiers": "The bound applies to every natural p, including the maximum printed exponent 1697.",
+      "scope_and_credit": "The endpoint comes from Jackson’s A401476 revision ten line four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The omitted prime seven gives practical 126, which fails the deletion test because 42 is practical.",
+      "clause": "exact",
+      "conclusion": "Solving the equivalence validates every included entry and excludes all omitted exponents in range.",
+      "definitions": "Prime exponent and primitive practicality constitute the left side, with literal list membership on the right.",
+      "dependencies": "No imported proof of correctness of the numeric list is used in the target statement.",
+      "hypotheses": "The outer premise bounds p. The conditions of membership are internal to the qualification.",
+      "nonvacuity": "The included exponent five gives practical squarefree thirty, checked independently.",
+      "quantifiers": "For every bounded p the Lean proposition asserts both directions of an equivalence.",
+      "scope_and_credit": "The two directions express the initial segment of the sequence defined by Jackson.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 2 and 353 occur in the list with no additional entry inserted at the line break.",
+      "clause": "first",
+      "conclusion": "The Lean list agrees with all 20 entries from source line 2.",
+      "definitions": "The listed values range from 2 to 353 in Nat and form one consecutive block of the source list.",
+      "dependencies": "The clause checks finite data correspondence without using an imported proof of the classification.",
+      "hypotheses": "The literal list adds no assumptions to the primitive practicality condition.",
+      "nonvacuity": "Parsing and primality checks found 20 distinct increasing primes in this block.",
+      "quantifiers": "The data store all 20 natural exponents in this line; the final comparison universally quantifies over the bounded exponent.",
+      "scope_and_credit": "The literal data are from Frank M Jackson’s A401476 revision ten line 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 431 and 1049 occur in the list with no additional entry inserted at the line break.",
+      "clause": "middle",
+      "conclusion": "The Lean list agrees with all 16 entries from source line 3.",
+      "definitions": "The listed values range from 431 to 1049 in Nat and form one consecutive block of the source list.",
+      "dependencies": "The clause checks finite data correspondence without using an imported proof of the classification.",
+      "hypotheses": "The literal list adds no assumptions to the primitive practicality condition.",
+      "nonvacuity": "Parsing and primality checks found 16 distinct increasing primes in this block.",
+      "quantifiers": "The data store all 16 natural exponents in this line; the final comparison universally quantifies over the bounded exponent.",
+      "scope_and_credit": "The literal data are from Frank M Jackson’s A401476 revision ten line 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 1091 and 1697 occur in the list with no additional entry inserted at the line break.",
+      "clause": "last",
+      "conclusion": "The Lean list agrees with all 16 entries from source line 4.",
+      "definitions": "The listed values range from 1091 to 1697 in Nat and form one consecutive block of the source list.",
+      "dependencies": "The clause checks finite data correspondence without using an imported proof of the classification.",
+      "hypotheses": "The literal list adds no assumptions to the primitive practicality condition.",
+      "nonvacuity": "Parsing and primality checks found 16 distinct increasing primes in this block.",
+      "quantifiers": "The data store all 16 natural exponents in this line; the final comparison universally quantifies over the bounded exponent.",
+      "scope_and_credit": "The literal data are from Frank M Jackson’s A401476 revision ten line 4.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c04d02da1e00d9de00a9ee17d28daff883322fd713b50b0a52d4e3da79029a5d",
+  "repository": "lean4human/L4H-20261226-005543-9CBE-JacksonPrimitivePracticalExponentTable",
+  "reviewer_operation": "site-review-2qrM_w_ssax61k0ZUjQrzvhAD_qs6sMXtkkn3rN4cZc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All 52 Lean entries match the three original lines and are ordered distinct primes. The finite replay through 103 recovers the first ten. The supplied program covers only the first 71 prime inputs through 353. The two-way classification validates inclusion and exclusion through 1697, well beyond the program’s stated range, without making a claim about later exponents.",
+  "source_digest": "286ee422d2b8ea03a3a711701b8a175f9c7fc1793f5fa8b4b3a430bbf39df345",
+  "target_id": "proposition"
+}

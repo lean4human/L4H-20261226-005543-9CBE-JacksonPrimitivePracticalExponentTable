@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "b2a1519fd674d3e393f87efc3e35bf56798e88b3e01154bf1a54c3eef96ecc6d",
-      "source": {
-        "revision": "7c58bef4f0316f7011c49a2604c190e127bdcbb5",
-        "path": "README.md",
-        "sha256": "286ee422d2b8ea03a3a711701b8a175f9c7fc1793f5fa8b4b3a430bbf39df345",
-        "authors": [
-          "Frank M Jackson"
-        ],
-        "locator": "Frank M Jackson, OEIS A401476, revision ten, lines two through five, complete initial list of fifty two exponents.",
-        "prior_credit": "Frank M Jackson supplied the data and the linked Mathematica program. The program as printed stops before the end of the table."
-      },
       "reading": {
         "en": {
           "statement": "The primes $p\\le1697$ for which $2^p-2$ is primitive practical are exactly the following, in increasing order.\n\n$2, 3, 5, 11, 17, 29, 53, 71, 89$  \n$103, 113, 131, 191, 197, 223, 233, 251, 257$  \n$283, 353, 431, 449, 491, 499, 569, 593, 617$  \n$677, 787, 857, 911, 929, 971, 977, 1031, 1049$  \n$1091, 1097, 1151, 1193, 1217, 1277, 1289, 1373, 1409$  \n$1433, 1451, 1511, 1553, 1571, 1613, 1697$",
@@ -35,7 +23,43 @@
           "title": "使二的幂减二为本原实用数的素数指数表",
           "value": "数表既列出区间内符合条件的所有指数，也断言间隙中没有漏项。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The upper endpoint is included. Zero and one fail the primality test. Distinct exponents occur once in increasing order.",
+        "correspondence": {
+          "conclusion": "Eligibility is equivalent to membership in the printed list throughout the initial interval.",
+          "correspondence": "The sum over a finite subset uses each divisor at most once. The universal test divides by a single copy of each prime whose square divides the value. The exponent predicate includes primality, so subtraction has no truncation at eligible inputs.",
+          "definitions": "Prime exponents, positive integer values and distinct positive divisors. Repeated prime factors are considered one prime at a time.",
+          "hypotheses": "A positive integer $m$ is practical if each integer from $1$ to $m$ is a sum of distinct positive divisors of $m$. It is primitive practical if it is practical and, for each prime $q$ with $q^2\\mid m$, the quotient $m/q$ is not practical. This last condition holds automatically when $m$ is squarefree.",
+          "reviewer": "site-review-2qrM_w_ssax61k0ZUjQrzvhAD_qs6sMXtkkn3rN4cZc",
+          "scope": "The upper endpoint is included. Zero and one fail the primality test. Distinct exponents occur once in increasing order.",
+          "source_statement": "The primes $p\\le1697$ for which $2^p-2$ is primitive practical are exactly the following, in increasing order.\n\n$2, 3, 5, 11, 17, 29, 53, 71, 89$  \n$103, 113, 131, 191, 197, 223, 233, 251, 257$  \n$283, 353, 431, 449, 491, 499, 569, 593, 617$  \n$677, 787, 857, 911, 929, 971, 977, 1031, 1049$  \n$1091, 1097, 1151, 1193, 1217, 1277, 1289, 1373, 1409$  \n$1433, 1451, 1511, 1553, 1571, 1613, 1697$"
+        },
+        "dependencies": "Natural powers, prime numbers, positive divisors and sums over finite sets.",
+        "domains": "Prime exponents, positive integer values and distinct positive divisors. Repeated prime factors are considered one prime at a time.",
+        "evidence": {
+          "audit_sha256": "4a993ebe9ef7475b252078c3e8e4b90baa9a41d9f76c03d03c2bdb5b2d7e26ec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c04d02da1e00d9de00a9ee17d28daff883322fd713b50b0a52d4e3da79029a5d"
+        },
+        "nonvacuity": "Exponent five gives thirty, as in the example in the entry.",
+        "preparer": "site-publication-7c58bef4f0316f7011c49a2604c190e127bdcbb5",
+        "reviewer": "site-review-2qrM_w_ssax61k0ZUjQrzvhAD_qs6sMXtkkn3rN4cZc",
+        "source_sha256": "286ee422d2b8ea03a3a711701b8a175f9c7fc1793f5fa8b4b3a430bbf39df345",
+        "target_digest": "b2a1519fd674d3e393f87efc3e35bf56798e88b3e01154bf1a54c3eef96ecc6d"
+      },
+      "source": {
+        "authors": [
+          "Frank M Jackson"
+        ],
+        "locator": "Frank M Jackson, OEIS A401476, revision ten, lines two through five, complete initial list of fifty two exponents.",
+        "path": "README.md",
+        "prior_credit": "Frank M Jackson supplied the data and the linked Mathematica program. The program as printed stops before the end of the table.",
+        "revision": "7c58bef4f0316f7011c49a2604c190e127bdcbb5",
+        "sha256": "286ee422d2b8ea03a3a711701b8a175f9c7fc1793f5fa8b4b3a430bbf39df345"
+      },
+      "state": "ready",
+      "target_digest": "b2a1519fd674d3e393f87efc3e35bf56798e88b3e01154bf1a54c3eef96ecc6d"
     }
   }
 }
